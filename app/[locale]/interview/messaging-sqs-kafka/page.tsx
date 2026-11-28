@@ -13,6 +13,7 @@ import { AppMessagingSqsKafkaQuiz } from '@/components/interview/AppMessagingSqs
 import AppInterviewDepth from '@/components/interview/AppInterviewDepth'
 import AppBreadcrumb from '@/components/AppBreadcrumb'
 import AppRelatedInterviewDrills from '@/components/interview/AppRelatedInterviewDrills'
+import AppNewsletterCta from '@/components/AppNewsletterCta'
 import { getInterviewQuestions } from '@/data/interview/interviewQuestionsProvider'
 
 const PATH = '/interview/messaging-sqs-kafka'
@@ -127,6 +128,7 @@ export default async function MessagingSqsKafkaQuizPage({ params }: Props) {
           faqs={depthFaqs}
         />
         <AppRelatedInterviewDrills currentSlug="messaging-sqs-kafka" locale={locale} />
+        <AppNewsletterCta locale={locale} source="interview:messaging-sqs-kafka" />
       </div>
     </main>
   )

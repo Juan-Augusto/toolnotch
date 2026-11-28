@@ -7671,6 +7671,19 @@
       ]
     }
   },
+  "newsletter": {
+    "title": "Get new tools and interview drills by email",
+    "description": "One short email when we ship new free tools or study guides. No spam, unsubscribe anytime.",
+    "emailLabel": "Email address",
+    "placeholder": "you@example.com",
+    "submit": "Subscribe",
+    "submitting": "Subscribing...",
+    "success": "Thanks! Check your inbox to confirm.",
+    "error": "Something went wrong. Please try again.",
+    "invalid": "Please enter a valid email address.",
+    "rateLimited": "Too many attempts. Try again in a few minutes.",
+    "consent": "By subscribing you agree to receive our emails. Your address is stored by our newsletter provider."
+  },
   "footer": {
     "links": {
       "tools": "Tools",
