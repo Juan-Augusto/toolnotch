@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/apiAuth";
 import { formatCnpj, unformatCnpj, validateCnpj } from "@/lib/dev/cnpj";
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ cnpj: string }> }
 ) {
+  const limited = enforceRateLimit(request);
+  if (limited) return limited;
+
   const { cnpj } = await params;
   const cleanCnpj = unformatCnpj(cnpj);
 

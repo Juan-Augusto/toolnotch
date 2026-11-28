@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/apiAuth";
 
 const UF_TO_NAME: Record<string, { nome: string; regiao: string; ddd: string }> = {
   SP: { nome: "São Paulo", regiao: "Sudeste", ddd: "11" },
@@ -31,9 +32,12 @@ const UF_TO_NAME: Record<string, { nome: string; regiao: string; ddd: string }> 
 };
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ cep: string }> }
 ) {
+  const limited = enforceRateLimit(request);
+  if (limited) return limited;
+
   const { cep } = await params;
   const cleanCep = (cep || "").replace(/\D/g, "");
 
