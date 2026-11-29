@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { guardApiRequest } from "@/lib/rateLimit";
 import { fetchJson, UPSTREAM_CACHE_HEADERS } from "@/lib/fetchWithFallback";
 import { UF_TO_NAME } from "@/lib/ufData";
 
@@ -6,9 +7,12 @@ const TIMEOUT_MS = 4000;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ cep: string }> }
 ) {
+  const blocked = guardApiRequest(request);
+  if (blocked) return blocked;
+
   const { cep } = await params;
   const cleanCep = (cep || "").replace(/\D/g, "");
 

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { formatCnpj, unformatCnpj, validateCnpj } from "@/lib/dev/cnpj";
+import { guardApiRequest } from "@/lib/rateLimit";
 import { fetchJson, UPSTREAM_CACHE_HEADERS } from "@/lib/fetchWithFallback";
 
 const TIMEOUT_MS = 6000;
@@ -75,6 +76,9 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ cnpj: string }> }
 ) {
+  const blocked = guardApiRequest(request);
+  if (blocked) return blocked;
+
   const { cnpj } = await params;
   const cleanCnpj = unformatCnpj(cnpj);
 
