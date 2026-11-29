@@ -10,6 +10,8 @@ import { playwright } from '@vitest/browser-playwright';
 const dirname =
   typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
+// NOTE: Vitest exists ONLY for Storybook (@storybook/addon-vitest). App unit/integration
+// tests run under Jest (jest.config.js, `npm test`).
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   test: {
