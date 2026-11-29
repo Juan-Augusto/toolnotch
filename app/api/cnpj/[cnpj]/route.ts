@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { enforceRateLimit } from "@/lib/apiAuth";
 import { formatCnpj, unformatCnpj, validateCnpj } from "@/lib/dev/cnpj";
+import { guardApiRequest } from "@/lib/rateLimit";
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ cnpj: string }> }
 ) {
+  // Bot block + per-IP burst guard (lib/rateLimit), then daily key-aware quota (lib/apiAuth).
+  const blocked = guardApiRequest(request);
+  if (blocked) return blocked;
   const limited = enforceRateLimit(request);
   if (limited) return limited;
 

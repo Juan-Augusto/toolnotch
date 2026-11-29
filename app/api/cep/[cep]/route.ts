@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { enforceRateLimit } from "@/lib/apiAuth";
+import { guardApiRequest } from "@/lib/rateLimit";
 
 const UF_TO_NAME: Record<string, { nome: string; regiao: string; ddd: string }> = {
   SP: { nome: "São Paulo", regiao: "Sudeste", ddd: "11" },
@@ -35,6 +36,9 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ cep: string }> }
 ) {
+  // Bot block + per-IP burst guard (lib/rateLimit), then daily key-aware quota (lib/apiAuth).
+  const blocked = guardApiRequest(request);
+  if (blocked) return blocked;
   const limited = enforceRateLimit(request);
   if (limited) return limited;
 
