@@ -13,6 +13,7 @@ import { AppVueQuiz } from '@/components/interview/AppVueQuiz'
 import AppInterviewDepth from '@/components/interview/AppInterviewDepth'
 import AppBreadcrumb from '@/components/AppBreadcrumb'
 import AppRelatedInterviewDrills from '@/components/interview/AppRelatedInterviewDrills'
+import AppNewsletterCta from '@/components/AppNewsletterCta'
 import { getInterviewQuestions } from '@/data/interview/interviewQuestionsProvider'
 
 const PATH = '/interview/vue'
@@ -127,6 +128,7 @@ export default async function VueQuizPage({ params }: Props) {
           faqs={depthFaqs}
         />
         <AppRelatedInterviewDrills currentSlug="vue" locale={locale} />
+        <AppNewsletterCta locale={locale} source="interview:vue" />
       </div>
     </main>
   )

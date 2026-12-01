@@ -7249,6 +7249,19 @@
       ]
     }
   },
+  "newsletter": {
+    "title": "Recibe nuevas herramientas y simulacros por correo",
+    "description": "Un correo breve cuando publiquemos nuevas herramientas gratuitas o guías de estudio. Sin spam, cancela cuando quieras.",
+    "emailLabel": "Correo electrónico",
+    "placeholder": "tu@ejemplo.com",
+    "submit": "Suscribirme",
+    "submitting": "Suscribiendo...",
+    "success": "¡Gracias! Revisa tu bandeja de entrada para confirmar.",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "invalid": "Introduce una dirección de correo válida.",
+    "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+    "consent": "Al suscribirte aceptas recibir nuestros correos. Tu dirección la almacena nuestro proveedor de newsletter."
+  },
   "footer": {
     "links": {
       "tools": "Herramientas",

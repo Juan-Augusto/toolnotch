@@ -125,6 +125,7 @@ export default async function InterviewHubPage({ params }: Props) {
         faqHeading={t("faqHeading")}
         faqs={depthFaqs}
       />
+      <AppNewsletterCta locale={locale} source="interview:hub" />
     </main>
   );
 }
