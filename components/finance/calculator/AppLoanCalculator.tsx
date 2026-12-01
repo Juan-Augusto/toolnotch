@@ -12,9 +12,12 @@ import AppPercentInput from './AppPercentInput'
 import AppTermSelector from './AppTermSelector'
 import AppResultCard from './AppResultCard'
 import AppInterestPrincipalBar from './AppInterestPrincipalBar'
-import AppAmortizationChart from './AppAmortizationChart'
+import dynamic from 'next/dynamic'
 import AppAmortizationTable from './AppAmortizationTable'
 import AppAffiliatePanel from './AppAffiliatePanel'
+
+// recharts is heavy — keep it out of the first-load bundle
+const AppAmortizationChart = dynamic(() => import('./AppAmortizationChart'), { ssr: false })
 
 interface LoanCalculatorProps {
   variant: CalculatorVariant

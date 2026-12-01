@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import Script from "next/script";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { jsonLdString } from "@/lib/jsonLd";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -92,6 +93,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const cookieStore = await cookies();
   const isDark = cookieStore.get("theme")?.value === "dark";
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   const navItems = [
     { href: "/tools", label: t("nav.tools") },
@@ -121,6 +123,7 @@ export default async function LocaleLayout({
     >
       <head>
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
           try {
@@ -154,7 +157,7 @@ export default async function LocaleLayout({
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(siteSchema) }}
         />
       </head>
 
@@ -176,7 +179,7 @@ export default async function LocaleLayout({
             {children}
           </NextIntlClientProvider>
         </AppThemeProvider>
-        <Script id="gtm" strategy="afterInteractive">{`
+        <Script id="gtm" nonce={nonce} strategy="afterInteractive">{`
           (function(w,d,s,l){w[l]=w[l]||[];w[l].push({'gtm.start':
           new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
           j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -186,6 +189,7 @@ export default async function LocaleLayout({
         {ADSENSE_ID && (
           <Script
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ID}`}
+            nonce={nonce}
             strategy="afterInteractive"
             crossOrigin="anonymous"
           />
@@ -194,9 +198,10 @@ export default async function LocaleLayout({
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              nonce={nonce}
               strategy="afterInteractive"
             />
-            <Script id="google-analytics" strategy="afterInteractive">
+            <Script id="google-analytics" nonce={nonce} strategy="afterInteractive">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
