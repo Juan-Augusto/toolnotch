@@ -1,5 +1,8 @@
 import { jsonLdString } from '@/lib/jsonLd'
 
+const LS = String.fromCharCode(0x2028)
+const PS = String.fromCharCode(0x2029)
+
 describe('jsonLdString', () => {
   it('round-trips through JSON.parse', () => {
     const data = { '@type': 'Thing', name: 'a "quoted" <b>x</b> & y' }
@@ -14,13 +17,15 @@ describe('jsonLdString', () => {
 
   it('escapes > and &', () => {
     const out = jsonLdString({ a: '>&' })
-    expect(out).not.toMatch(/[>&]/)
+    expect(out).not.toContain('>')
+    expect(out).not.toContain('&')
   })
 
   it('escapes U+2028 and U+2029', () => {
-    const out = jsonLdString({ a: '\u2028\u2029' })
-    expect(out).not.toMatch(/[\u2028\u2029]/)
-    expect(JSON.parse(out).a).toBe('\u2028\u2029')
+    const out = jsonLdString({ a: LS + PS })
+    expect(out).not.toContain(LS)
+    expect(out).not.toContain(PS)
+    expect(JSON.parse(out).a).toBe(LS + PS)
   })
 
   it('returns "null" for undefined', () => {
