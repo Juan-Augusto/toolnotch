@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom'
 
-// Some suites (e.g. API route tests) opt into `@jest-environment node`,
-// where there is no DOM — skip DOM-specific setup there.
+// Some suites opt into `@jest-environment node` (API routes, sitemap) where
+// there is no DOM — skip the browser-only setup there.
 const hasDom = typeof window !== 'undefined'
 
 beforeEach(() => {

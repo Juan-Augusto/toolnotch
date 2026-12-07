@@ -4812,6 +4812,10 @@
       "eventLoop": {
         "label": "Node Event Loop Visualizer",
         "desc": "Animated 7-lesson path through the call stack, nextTick, microtasks and libuv phases."
+      },
+      "apiDocs": {
+        "label": "CEP & CNPJ API",
+        "desc": "Free JSON API for Brazilian CEP and CNPJ lookups, with optional API keys."
       }
     },
     "badge": "Toolnotch | Over 40 essential tools",
@@ -9221,5 +9225,52 @@
         "takeaway": "Order = sync, then nextTick, then microtasks, then each phase, with a microtask drain after every callback."
       }
     }
+  },
+  "apiDocs": {
+    "metaTitle": "Free CEP & CNPJ Lookup API: Docs, curl Examples, Pricing",
+    "metaDescription": "Free JSON API for Brazilian CEP and CNPJ lookups with caching and provider fallback. 100 requests/day free, API keys for higher limits. Docs and curl examples.",
+    "title": "CEP & CNPJ Lookup API",
+    "description": "Cached JSON endpoints for Brazilian postal codes (CEP) and company registry numbers (CNPJ), with automatic provider fallback. Free to use, no signup.",
+    "breadcrumb": "CEP & CNPJ API",
+    "endpointsHeading": "Endpoints",
+    "endpointCep": "Look up an address by CEP (8 digits, with or without hyphen).",
+    "endpointCnpj": "Look up a company by CNPJ (14 digits, with or without punctuation).",
+    "examplesHeading": "curl examples",
+    "exampleAnon": "Anonymous request (100/day per IP)",
+    "exampleKey": "With an API key (higher limit)",
+    "authHeading": "Authentication & rate limits",
+    "authBody": "Send your key in the x-api-key header. A missing or invalid key is not an error: the request is simply treated as anonymous and gets the anonymous limit. Every response includes X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers. When the limit is hit you get HTTP 429 with a Retry-After header.",
+    "pricingHeading": "Pricing",
+    "colPlan": "Plan",
+    "colLimit": "Limit",
+    "colAuth": "Access",
+    "colPrice": "Price",
+    "planFree": "Free",
+    "limitFree": "100 requests/day per IP",
+    "authFree": "No key needed",
+    "priceFree": "$0",
+    "planPro": "Pro",
+    "limitPro": "10,000 requests/day per key",
+    "authPro": "x-api-key header",
+    "pricePro": "Waitlist",
+    "waitlistHeading": "Join the Pro waitlist",
+    "waitlistBody": "Need higher limits or an API key? Tell us your expected volume and we will get in touch.",
+    "waitlistCta": "Join the waitlist",
+    "waitlistSubject": "CEP/CNPJ API Pro waitlist",
+    "waitlistMailBody": "Hi! I would like an API key. Expected requests/day: ",
+    "faqs": [
+      {
+        "question": "Is the API really free?",
+        "answer": "Yes. Anonymous use is free up to 100 requests per day per IP address, with no signup."
+      },
+      {
+        "question": "What happens with an invalid API key?",
+        "answer": "It is ignored and your request counts against the anonymous limit. No error is returned for the key itself."
+      },
+      {
+        "question": "Where does the data come from?",
+        "answer": "CEP data comes from BrasilAPI with ViaCEP as fallback. CNPJ data comes from public registry providers with automatic fallback. Responses are cached for 24 hours."
+      }
+    ]
   }
 }

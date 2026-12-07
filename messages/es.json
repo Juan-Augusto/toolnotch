@@ -4452,6 +4452,10 @@
       "eventLoop": {
         "label": "Visualizador del Event Loop Node",
         "desc": "Ruta animada de 7 lecciones: call stack, nextTick, microtasks y fases de libuv."
+      },
+      "apiDocs": {
+        "label": "API de CEP y CNPJ",
+        "desc": "API JSON gratuita para consultar CEP y CNPJ de Brasil, con claves de API opcionales."
       }
     },
     "badge": "Toolnotch | Más de 40 herramientas esenciales",
@@ -8791,5 +8795,52 @@
         "takeaway": "Orden = síncrono, luego nextTick, luego microtasks, luego cada fase, con vaciado de microtasks tras cada callback."
       }
     }
+  },
+  "apiDocs": {
+    "metaTitle": "API Gratuita de Consulta CEP y CNPJ: Docs, Ejemplos curl, Precios",
+    "metaDescription": "API JSON gratuita para consultar CEP y CNPJ de Brasil con caché y respaldo entre proveedores. 100 solicitudes/día gratis, claves de API para límites mayores. Documentación y ejemplos curl.",
+    "title": "API de Consulta de CEP y CNPJ",
+    "description": "Endpoints JSON con caché para códigos postales (CEP) y registros de empresas (CNPJ) de Brasil, con respaldo automático entre proveedores. Uso gratuito, sin registro.",
+    "breadcrumb": "API de CEP y CNPJ",
+    "endpointsHeading": "Endpoints",
+    "endpointCep": "Consulta una dirección por CEP (8 dígitos, con o sin guion).",
+    "endpointCnpj": "Consulta una empresa por CNPJ (14 dígitos, con o sin puntuación).",
+    "examplesHeading": "Ejemplos con curl",
+    "exampleAnon": "Solicitud anónima (100/día por IP)",
+    "exampleKey": "Con clave de API (límite mayor)",
+    "authHeading": "Autenticación y límites",
+    "authBody": "Envía tu clave en el header x-api-key. Una clave ausente o inválida no genera error: la solicitud se trata como anónima y recibe el límite anónimo. Cada respuesta incluye los headers X-RateLimit-Limit, X-RateLimit-Remaining y X-RateLimit-Reset. Al alcanzar el límite recibes HTTP 429 con el header Retry-After.",
+    "pricingHeading": "Precios",
+    "colPlan": "Plan",
+    "colLimit": "Límite",
+    "colAuth": "Acceso",
+    "colPrice": "Precio",
+    "planFree": "Gratis",
+    "limitFree": "100 solicitudes/día por IP",
+    "authFree": "Sin clave",
+    "priceFree": "$0",
+    "planPro": "Pro",
+    "limitPro": "10.000 solicitudes/día por clave",
+    "authPro": "header x-api-key",
+    "pricePro": "Lista de espera",
+    "waitlistHeading": "Únete a la lista de espera del Pro",
+    "waitlistBody": "¿Necesitas límites mayores o una clave de API? Cuéntanos tu volumen esperado y te contactaremos.",
+    "waitlistCta": "Unirme a la lista de espera",
+    "waitlistSubject": "Lista de espera API CEP/CNPJ Pro",
+    "waitlistMailBody": "¡Hola! Quisiera una clave de API. Solicitudes/día esperadas: ",
+    "faqs": [
+      {
+        "question": "¿La API es realmente gratuita?",
+        "answer": "Sí. El uso anónimo es gratuito hasta 100 solicitudes por día por dirección IP, sin registro."
+      },
+      {
+        "question": "¿Qué pasa con una clave de API inválida?",
+        "answer": "Se ignora y la solicitud cuenta contra el límite anónimo. No se devuelve ningún error sobre la clave."
+      },
+      {
+        "question": "¿De dónde vienen los datos?",
+        "answer": "Los datos de CEP vienen de BrasilAPI, con ViaCEP como respaldo. Los de CNPJ vienen de proveedores públicos con respaldo automático. Las respuestas se guardan en caché 24 horas."
+      }
+    ]
   }
 }
