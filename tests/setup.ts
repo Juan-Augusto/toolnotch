@@ -1,6 +1,11 @@
 import '@testing-library/jest-dom'
 
+// Some suites (e.g. API route tests) opt into `@jest-environment node`,
+// where there is no DOM — skip DOM-specific setup there.
+const hasDom = typeof window !== 'undefined'
+
 beforeEach(() => {
+  if (!hasDom) return
   localStorage.clear()
   sessionStorage.clear()
 })
@@ -8,7 +13,7 @@ beforeEach(() => {
 // jsdom does not implement HTMLCanvasElement.getContext — mock it so
 // Three.js components that call canvas.getContext('2d') for pip textures
 // don't crash with "Not implemented".
-HTMLCanvasElement.prototype.getContext = jest.fn().mockReturnValue({
+if (hasDom) HTMLCanvasElement.prototype.getContext = jest.fn().mockReturnValue({
   fillStyle: '',
   font: '',
   textAlign: '' as CanvasTextAlign,

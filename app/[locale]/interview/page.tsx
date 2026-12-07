@@ -11,6 +11,7 @@ import {
 import AppBreadcrumb from "@/components/AppBreadcrumb";
 import AppInterviewHub from "@/components/interview/AppInterviewHub";
 import AppInterviewDepth from "@/components/interview/AppInterviewDepth";
+import AppNewsletterCta from "@/components/AppNewsletterCta";
 import { INTERVIEW_QUIZZES_DATA } from "@/components/interview/interviewHubConfig";
 
 const PATH = "/interview";
