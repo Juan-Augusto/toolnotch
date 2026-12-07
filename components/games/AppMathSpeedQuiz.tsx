@@ -30,6 +30,7 @@ export default function AppMathSpeedQuiz() {
   const [secondsLeft, setSecondsLeft] = useState(ROUND_SECONDS);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const secondsRef = useRef(ROUND_SECONDS);
 
   const nextQuestion = useCallback(() => {
     setQuestion(generateQuestion(difficulty));
@@ -43,6 +44,7 @@ export default function AppMathSpeedQuiz() {
     setBestStreak(0);
     setAnswered(0);
     setCorrectCount(0);
+    secondsRef.current = ROUND_SECONDS;
     setSecondsLeft(ROUND_SECONDS);
     setFeedback(null);
     setPhase("playing");
@@ -54,17 +56,17 @@ export default function AppMathSpeedQuiz() {
     if (phase !== "playing") return;
     inputRef.current?.focus();
     const id = window.setInterval(() => {
-      setSecondsLeft((s) => s - 1);
+      const next = secondsRef.current - 1;
+      secondsRef.current = next;
+      setSecondsLeft(next);
+      if (next <= 0) {
+        window.clearInterval(id);
+        setPhase("finished");
+        setQuestion(null);
+      }
     }, 1000);
     return () => window.clearInterval(id);
   }, [phase]);
-
-  useEffect(() => {
-    if (phase === "playing" && secondsLeft <= 0) {
-      setPhase("finished");
-      setQuestion(null);
-    }
-  }, [phase, secondsLeft]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();

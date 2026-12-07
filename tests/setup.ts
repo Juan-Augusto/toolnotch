@@ -1,14 +1,15 @@
 import '@testing-library/jest-dom'
 
+// Suites with `@jest-environment node` have no DOM globals; only touch them under jsdom.
 beforeEach(() => {
-  localStorage.clear()
-  sessionStorage.clear()
+  if (typeof localStorage !== 'undefined') localStorage.clear()
+  if (typeof sessionStorage !== 'undefined') sessionStorage.clear()
 })
 
 // jsdom does not implement HTMLCanvasElement.getContext — mock it so
 // Three.js components that call canvas.getContext('2d') for pip textures
 // don't crash with "Not implemented".
-HTMLCanvasElement.prototype.getContext = jest.fn().mockReturnValue({
+if (typeof HTMLCanvasElement !== 'undefined') HTMLCanvasElement.prototype.getContext = jest.fn().mockReturnValue({
   fillStyle: '',
   font: '',
   textAlign: '' as CanvasTextAlign,
