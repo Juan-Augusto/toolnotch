@@ -146,6 +146,7 @@ const ALL_ROUTES = [
   '/tools/games/memory-match',
   // Developer tools (interactive learning)
   '/tools/dev/node-event-loop',
+  '/tools/dev/api',
   // Math tools (no /tools/math hub page — 404, WS-6 audit §7)
   '/tools/math/age-calculator',
   // Utilities (no /tools/utilities hub page — 404, WS-6 audit §7)

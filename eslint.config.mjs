@@ -34,6 +34,17 @@ const eslintConfig = defineConfig([
     ],
     rules: { "@typescript-eslint/no-explicit-any": "off" },
   },
+  {
+    // eslint-plugin-react-hooks 7.1 (via eslint-config-next 16.4) promotes the
+    // React Compiler rules to errors. Existing components predate them; keep
+    // them visible as warnings until the code is refactored (follow-up).
+    rules: {
+      "react-hooks/refs": "warn",
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/immutability": "warn",
+      "react-hooks/preserve-manual-memoization": "warn",
+    },
+  },
   ...storybook.configs["flat/recommended"],
   {
     // Project uses @storybook/react directly (see .storybook/main.ts)
