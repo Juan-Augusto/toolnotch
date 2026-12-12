@@ -140,6 +140,10 @@ const ALL_ROUTES = [
   '/tools/education/cumulative-gpa-calculator',
   '/tools/education/grade-calculator',
   '/tools/education/citation-generator',
+  // Educational games
+  '/tools/games',
+  '/tools/games/math-speed-quiz',
+  '/tools/games/memory-match',
   // Developer tools (interactive learning)
   '/tools/dev/node-event-loop',
   '/tools/dev/api',
