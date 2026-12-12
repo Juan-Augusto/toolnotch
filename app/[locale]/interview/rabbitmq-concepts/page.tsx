@@ -13,6 +13,7 @@ import { AppRabbitMQConceptsQuiz } from '@/components/interview/AppRabbitMQConce
 import AppInterviewDepth from '@/components/interview/AppInterviewDepth'
 import AppBreadcrumb from '@/components/AppBreadcrumb'
 import AppRelatedInterviewDrills from '@/components/interview/AppRelatedInterviewDrills'
+import AppNewsletterCta from '@/components/AppNewsletterCta'
 import { getInterviewQuestions } from '@/data/interview/interviewQuestionsProvider'
 
 const PATH = '/interview/rabbitmq-concepts'
@@ -127,6 +128,7 @@ export default async function RabbitMQConceptsQuizPage({ params }: Props) {
           faqs={depthFaqs}
         />
         <AppRelatedInterviewDrills currentSlug="rabbitmq-concepts" locale={locale} />
+        <AppNewsletterCta locale={locale} source="interview:rabbitmq-concepts" />
       </div>
     </main>
   )

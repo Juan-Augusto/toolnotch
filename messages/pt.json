@@ -7448,6 +7448,19 @@
       ]
     }
   },
+  "newsletter": {
+    "title": "Receba novas ferramentas e simulados por e-mail",
+    "description": "Um e-mail curto quando lançarmos novas ferramentas gratuitas ou guias de estudo. Sem spam, cancele quando quiser.",
+    "emailLabel": "Endereço de e-mail",
+    "placeholder": "voce@exemplo.com",
+    "submit": "Assinar",
+    "submitting": "Assinando...",
+    "success": "Obrigado! Confira sua caixa de entrada para confirmar.",
+    "error": "Algo deu errado. Tente novamente.",
+    "invalid": "Digite um endereço de e-mail válido.",
+    "rateLimited": "Muitas tentativas. Tente novamente em alguns minutos.",
+    "consent": "Ao assinar, você concorda em receber nossos e-mails. Seu endereço é armazenado pelo nosso provedor de newsletter."
+  },
   "footer": {
     "links": {
       "tools": "Ferramentas",

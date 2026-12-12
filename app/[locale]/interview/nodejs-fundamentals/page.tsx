@@ -14,6 +14,7 @@ import { AppNodejsFundamentalsQuiz } from '@/components/interview/AppNodejsFunda
 import AppInterviewDepth from '@/components/interview/AppInterviewDepth'
 import AppBreadcrumb from '@/components/AppBreadcrumb'
 import AppRelatedInterviewDrills from '@/components/interview/AppRelatedInterviewDrills'
+import AppNewsletterCta from '@/components/AppNewsletterCta'
 import { getInterviewQuestions } from '@/data/interview/interviewQuestionsProvider'
 
 const PATH = '/interview/nodejs-fundamentals'
@@ -151,6 +152,7 @@ export default async function NodejsFundamentalsQuizPage({ params }: Props) {
           faqs={depthFaqs}
         />
         <AppRelatedInterviewDrills currentSlug="nodejs-fundamentals" locale={locale} />
+        <AppNewsletterCta locale={locale} source="interview:nodejs-fundamentals" />
       </div>
     </main>
   )

@@ -13,6 +13,7 @@ import { AppDatabaseIndexingQuiz } from '@/components/interview/AppDatabaseIndex
 import AppInterviewDepth from '@/components/interview/AppInterviewDepth'
 import AppBreadcrumb from '@/components/AppBreadcrumb'
 import AppRelatedInterviewDrills from '@/components/interview/AppRelatedInterviewDrills'
+import AppNewsletterCta from '@/components/AppNewsletterCta'
 import { getInterviewQuestions } from '@/data/interview/interviewQuestionsProvider'
 
 const PATH = '/interview/database-indexing'
@@ -127,6 +128,7 @@ export default async function DatabaseIndexingQuizPage({ params }: Props) {
           faqs={depthFaqs}
         />
         <AppRelatedInterviewDrills currentSlug="database-indexing" locale={locale} />
+        <AppNewsletterCta locale={locale} source="interview:database-indexing" />
       </div>
     </main>
   )

@@ -14,6 +14,7 @@ import AppCard from "@/components/ui/AppCard";
 import AppBadge from "@/components/ui/AppBadge";
 import AppButton from "@/components/ui/AppButton";
 import AppAdUnit from "@/components/AppAdUnit";
+import AppNewsletterCta from "@/components/AppNewsletterCta";
 import { AD_SLOTS } from "@/lib/adSlots";
 import { BLOG_CATEGORY_CONFIG, type BlogCategoryKey } from "./blogHubConfig";
 
@@ -318,6 +319,8 @@ export default async function AppArticleLayout({
             </AppCard>
           </section>
         )}
+
+        <AppNewsletterCta locale={locale} source={`blog:${slug}`} />
 
         <div className="mt-8 not-prose">
           <AppAdUnit slot={AD_SLOTS.BLOG_ARTICLE_BOTTOM} />
