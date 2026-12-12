@@ -13,6 +13,7 @@ import { AppSystemArchitectureQuiz } from '@/components/interview/AppSystemArchi
 import AppInterviewDepth from '@/components/interview/AppInterviewDepth'
 import AppBreadcrumb from '@/components/AppBreadcrumb'
 import AppRelatedInterviewDrills from '@/components/interview/AppRelatedInterviewDrills'
+import AppNewsletterCta from '@/components/AppNewsletterCta'
 import { getInterviewQuestions } from '@/data/interview/interviewQuestionsProvider'
 
 const PATH = '/interview/system-architecture'
@@ -127,6 +128,7 @@ export default async function SystemArchitectureQuizPage({ params }: Props) {
           faqs={depthFaqs}
         />
         <AppRelatedInterviewDrills currentSlug="system-architecture" locale={locale} />
+        <AppNewsletterCta locale={locale} source="interview:system-architecture" />
       </div>
     </main>
   )

@@ -13,6 +13,7 @@ import { AppTypeScriptQuiz } from '@/components/interview/AppTypeScriptQuiz'
 import AppInterviewDepth from '@/components/interview/AppInterviewDepth'
 import AppBreadcrumb from '@/components/AppBreadcrumb'
 import AppRelatedInterviewDrills from '@/components/interview/AppRelatedInterviewDrills'
+import AppNewsletterCta from '@/components/AppNewsletterCta'
 import { getInterviewQuestions } from '@/data/interview/interviewQuestionsProvider'
 
 const PATH = '/interview/typescript'
@@ -130,6 +131,7 @@ export default async function TypeScriptQuizPage({ params }: Props) {
           faqs={depthFaqs}
         />
         <AppRelatedInterviewDrills currentSlug="typescript" locale={locale} />
+        <AppNewsletterCta locale={locale} source="interview:typescript" />
       </div>
     </main>
   )
